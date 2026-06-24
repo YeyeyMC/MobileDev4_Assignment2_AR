@@ -31,39 +31,12 @@ public class ARHoopPlacer : MonoBehaviour
         UpdatePointer();
 
         Pointer pointer = Pointer.current;
-
-        if (pointer == null)
-        {
-            Debug.Log("No Pointer.current detected");
-            return;
-        }
-
-        if (!pointer.press.wasPressedThisFrame)
-            return;
-
-        if (IsPointerOverUI())
-        {
-            Debug.Log("Pointer is over UI");
-            return;
-        }
-
+        if (!pointer.press.wasPressedThisFrame) return;
         Vector2 screenPos = pointer.position.ReadValue();
-        Debug.Log("Pointer pressed at: " + screenPos);
-
-        if (raycastManager == null)
-        {
-            Debug.LogError("ARRaycastManager is NULL");
-            return;
-        }
 
         if (raycastManager.Raycast(screenPos, hits, TrackableType.PlaneWithinPolygon))
         {
-            Debug.Log("AR plane hit, placing hoop");
             PlaceHoop(hits[0].pose);
-        }
-        else
-        {
-            Debug.Log("No AR plane hit");
         }
     }
 
@@ -93,7 +66,6 @@ public class ARHoopPlacer : MonoBehaviour
 
         currentHoop = Instantiate(hoopPrefab, pos, rot);
         gameManager.OnHoopPlaced();
-        Debug.Log("Hoop Placed");
     }
 
     public void ClearHoop()

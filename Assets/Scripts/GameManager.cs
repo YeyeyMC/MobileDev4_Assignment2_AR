@@ -32,7 +32,7 @@ public class GameManager : MonoBehaviour
 
     private float timer;
 
-    private void Awake()
+    private void Update()
     {
         if (State != GameState.Playing) return;
 

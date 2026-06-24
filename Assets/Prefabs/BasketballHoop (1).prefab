@@ -11,6 +11,7 @@ GameObject:
   - component: {fileID: 8179664949931137292}
   - component: {fileID: 4319731638913767949}
   - component: {fileID: 4008894523576240149}
+  - component: {fileID: 3957704879648189793}
   m_Layer: 0
   m_Name: Backboard
   m_TagString: Untagged
@@ -90,6 +91,27 @@ MeshRenderer:
   m_SortingOrder: 0
   m_MaskInteraction: 0
   m_AdditionalVertexStreams: {fileID: 0}
+--- !u!65 &3957704879648189793
+BoxCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 861130287443654629}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 0
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Size: {x: 0.0010040813, y: 0.10417764, z: 0.04491861}
+  m_Center: {x: 0.0058599375, y: 0, z: 0.016339704}
 --- !u!1 &1987941498398232674
 GameObject:
   m_ObjectHideFlags: 0
@@ -99,8 +121,8 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 1108351458308234519}
-  - component: {fileID: 4698435304437522816}
   - component: {fileID: 2016173355316511665}
+  - component: {fileID: 8087987444770929013}
   m_Layer: 0
   m_Name: TriggerCollider
   m_TagString: Untagged
@@ -117,14 +139,27 @@ Transform:
   m_GameObject: {fileID: 1987941498398232674}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -0.02278, y: -0.0005, z: -0.00053}
+  m_LocalPosition: {x: -0.02267, y: -0.0005, z: -0.00053}
   m_LocalScale: {x: 0.04, y: 0.04, z: 0.04}
-  m_ConstrainProportionsScale: 1
+  m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 7502044559496504625}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!135 &4698435304437522816
-SphereCollider:
+--- !u!114 &2016173355316511665
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1987941498398232674}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fc86a47731654124d993b4479fc6090f, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::HoopScoreZone
+  minDownwardVelocity: -0.2
+--- !u!65 &8087987444770929013
+BoxCollider:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
@@ -142,20 +177,8 @@ SphereCollider:
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 3
-  m_Radius: 0.2
-  m_Center: {x: 0, y: 0, z: 0}
---- !u!114 &2016173355316511665
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1987941498398232674}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: fc86a47731654124d993b4479fc6090f, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::HoopScoreZone
+  m_Size: {x: 0.32, y: 0.45, z: 0.02}
+  m_Center: {x: 0, y: 0, z: -0.04}
 --- !u!1 &2110775202305570482
 GameObject:
   m_ObjectHideFlags: 0
@@ -474,6 +497,7 @@ GameObject:
   - component: {fileID: 7291897687087451873}
   - component: {fileID: 2197282251297450765}
   - component: {fileID: 3364063886151433589}
+  - component: {fileID: 271446775878977230}
   m_Layer: 0
   m_Name: SupportStick
   m_TagString: Untagged
@@ -553,6 +577,28 @@ MeshRenderer:
   m_SortingOrder: 0
   m_MaskInteraction: 0
   m_AdditionalVertexStreams: {fileID: 0}
+--- !u!64 &271446775878977230
+MeshCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5203045552877048091}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 0
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 5
+  m_Convex: 1
+  m_CookingOptions: 30
+  m_Mesh: {fileID: -3193035506471500712, guid: 2233d8a4ae1b54a4fb1fbe204bd754df, type: 3}
 --- !u!1 &7636755318737744670
 GameObject:
   m_ObjectHideFlags: 0
